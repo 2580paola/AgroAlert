@@ -36,7 +36,7 @@ export function MapasVisualizacion() {
       {/* Selector de Capas */}
       <div className="bg-white rounded-xl shadow-lg p-6">
         <h2 className="font-semibold text-gray-900 mb-4">Capas del Mapa</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <button
             onClick={() => setCapaMapa("alertas")}
             className={`p-4 rounded-lg border-2 transition-all ${
@@ -95,7 +95,7 @@ export function MapasVisualizacion() {
           </h2>
 
           {/* Simulación de Mapa */}
-          <div className="relative bg-gradient-to-br from-green-100 via-emerald-50 to-blue-100 rounded-lg h-[500px] border-2 border-gray-200 overflow-hidden">
+          <div className="relative bg-gradient-to-br from-green-100 via-emerald-50 to-blue-100 rounded-lg h-[360px] sm:h-[440px] lg:h-[500px] border-2 border-gray-200 overflow-hidden">
             {/* Grid de fondo */}
             <div className="absolute inset-0 grid grid-cols-10 grid-rows-10">
               {Array.from({ length: 100 }).map((_, i) => (
@@ -168,7 +168,7 @@ export function MapasVisualizacion() {
                 >
                   <MapPin className="w-6 h-6" />
                 </div>
-                <div className="absolute top-12 left-1/2 transform -translate-x-1/2 bg-white px-3 py-1 rounded-lg shadow-lg whitespace-nowrap text-sm font-medium">
+                <div className="hidden sm:block absolute top-12 left-1/2 transform -translate-x-1/2 bg-white px-3 py-1 rounded-lg shadow-lg whitespace-nowrap text-sm font-medium">
                   {cultivo.nombre}
                   <br />
                   <span className="text-xs text-gray-600">
@@ -202,7 +202,7 @@ export function MapasVisualizacion() {
                 })}
 
             {/* Leyenda */}
-            <div className="absolute bottom-4 left-4 bg-white p-4 rounded-lg shadow-lg">
+            <div className="hidden sm:block absolute bottom-4 left-4 bg-white p-4 rounded-lg shadow-lg">
               <p className="text-xs font-semibold text-gray-700 mb-2">
                 Leyenda
               </p>
@@ -217,7 +217,7 @@ export function MapasVisualizacion() {
             </div>
 
             {/* Escala */}
-            <div className="absolute bottom-4 right-4 bg-white p-3 rounded-lg shadow-lg">
+            <div className="hidden sm:block absolute bottom-4 right-4 bg-white p-3 rounded-lg shadow-lg">
               <p className="text-xs font-semibold text-gray-700 mb-2">Escala</p>
               <div className="flex items-center gap-2">
                 <div className="w-16 h-2 bg-gray-300" />

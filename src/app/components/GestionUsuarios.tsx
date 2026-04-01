@@ -160,7 +160,7 @@ export function GestionUsuarios() {
             limpiarFormulario();
             setMostrarFormulario(!mostrarFormulario);
           }}
-          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all shadow-md"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all shadow-md"
         >
           <Plus className="w-5 h-5" />
           Agregar Usuario
@@ -282,7 +282,7 @@ export function GestionUsuarios() {
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Rol del Usuario *
               </label>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 {[
                   { value: "administrador", label: "Administrador" },
                   { value: "operador", label: "Operador" },
@@ -331,25 +331,25 @@ export function GestionUsuarios() {
             )}
           </div>
 
-          <div className="flex gap-2 mt-6">
+          <div className="flex flex-col sm:flex-row gap-2 mt-6">
             {usuarioEditando ? (
               <button
                 onClick={guardarEdicion}
-                className="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium"
+                className="w-full sm:w-auto px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium"
               >
                 Guardar Cambios
               </button>
             ) : (
               <button
                 onClick={agregarUsuario}
-                className="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium"
+                className="w-full sm:w-auto px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium"
               >
                 Agregar Usuario
               </button>
             )}
             <button
               onClick={limpiarFormulario}
-              className="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors font-medium"
+              className="w-full sm:w-auto px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors font-medium"
             >
               Cancelar
             </button>
@@ -393,7 +393,73 @@ export function GestionUsuarios() {
         <h2 className="font-semibold text-gray-900 mb-4">
           Usuarios Registrados ({usuariosFiltrados.length})
         </h2>
-        <div className="overflow-x-auto">
+        <div className="space-y-3 md:hidden">
+          {usuariosFiltrados.map((usuario) => (
+            <div key={usuario.id} className="rounded-lg border border-gray-200 p-4">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="font-medium text-gray-900">{usuario.nombre}</p>
+                  <p className="text-xs text-gray-500">
+                    Desde {new Date(usuario.fechaRegistro).toLocaleDateString()}
+                  </p>
+                </div>
+                <span
+                  className={`px-3 py-1 rounded-full text-xs font-medium ${
+                    rolColors[usuario.rol]
+                  }`}
+                >
+                  {usuario.rol.charAt(0).toUpperCase() + usuario.rol.slice(1)}
+                </span>
+              </div>
+
+              <div className="mt-3 space-y-1 text-sm text-gray-700">
+                <p className="flex items-center gap-2">
+                  <Mail className="w-3 h-3" />
+                  {usuario.email}
+                </p>
+                <p className="flex items-center gap-2">
+                  <Phone className="w-3 h-3" />
+                  {usuario.telefono}
+                </p>
+                <p className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4" />
+                  {usuario.zona}
+                </p>
+              </div>
+
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <button
+                  onClick={() => toggleEstadoUsuario(usuario.id)}
+                  className={`px-3 py-1 rounded-full text-xs font-medium ${
+                    usuario.activo
+                      ? "bg-green-100 text-green-800"
+                      : "bg-gray-100 text-gray-600"
+                  }`}
+                >
+                  {usuario.activo ? "Activo" : "Inactivo"}
+                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => editarUsuario(usuario.id)}
+                    className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                    title="Editar"
+                  >
+                    <Edit className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => eliminarUsuario(usuario.id)}
+                    className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                    title="Eliminar"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="border-b">

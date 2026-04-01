@@ -117,7 +117,7 @@ export function GestionCultivos() {
             limpiarFormulario();
             setMostrarFormulario(!mostrarFormulario);
           }}
-          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all shadow-md"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all shadow-md"
         >
           <Plus className="w-5 h-5" />
           Registrar Nuevo Cultivo
@@ -248,7 +248,7 @@ export function GestionCultivos() {
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Estado del Cultivo *
               </label>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 {[
                   { value: "activo", label: "Activo" },
                   { value: "en_desarrollo", label: "En Desarrollo" },
@@ -275,25 +275,25 @@ export function GestionCultivos() {
             </div>
           </div>
 
-          <div className="flex gap-2 mt-6">
+          <div className="flex flex-col sm:flex-row gap-2 mt-6">
             {cultivoEditando ? (
               <button
                 onClick={guardarEdicion}
-                className="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium"
+                className="w-full sm:w-auto px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium"
               >
                 Guardar Cambios
               </button>
             ) : (
               <button
                 onClick={agregarCultivo}
-                className="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium"
+                className="w-full sm:w-auto px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium"
               >
                 Registrar Cultivo
               </button>
             )}
             <button
               onClick={limpiarFormulario}
-              className="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors font-medium"
+              className="w-full sm:w-auto px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors font-medium"
             >
               Cancelar
             </button>
@@ -322,7 +322,53 @@ export function GestionCultivos() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto">
+              <div className="space-y-3 md:hidden">
+                {cultivosZona.map((cultivo) => (
+                  <div key={cultivo.id} className="rounded-lg border border-gray-200 p-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-medium text-gray-900">{cultivo.nombre}</p>
+                      <span
+                        className={`px-2 py-1 rounded-full text-xs font-medium ${
+                          cultivo.estado === "activo"
+                            ? "bg-green-100 text-green-800"
+                            : cultivo.estado === "en_desarrollo"
+                            ? "bg-blue-100 text-blue-800"
+                            : "bg-orange-100 text-orange-800"
+                        }`}
+                      >
+                        {cultivo.estado.replace("_", " ")}
+                      </span>
+                    </div>
+                    <div className="mt-3 space-y-1 text-sm text-gray-700">
+                      <p>Hectáreas: {cultivo.hectareas} ha</p>
+                      <p>
+                        Siembra: {format(new Date(cultivo.fechaSiembra), "dd MMM yyyy", { locale: es })}
+                      </p>
+                      <p className="text-xs text-gray-600">
+                        Coordenadas: {cultivo.coordenadas.lat.toFixed(4)}, {cultivo.coordenadas.lng.toFixed(4)}
+                      </p>
+                    </div>
+                    <div className="mt-3 flex items-center gap-2">
+                      <button
+                        onClick={() => editarCultivo(cultivo.id)}
+                        className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                        title="Editar"
+                      >
+                        <Edit className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => eliminarCultivo(cultivo.id)}
+                        className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                        title="Eliminar"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full">
                   <thead>
                     <tr className="border-b">

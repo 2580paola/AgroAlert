@@ -342,7 +342,34 @@ export function Dashboard() {
             Gestionar cultivos →
           </Link>
         </div>
-        <div className="overflow-x-auto">
+        <div className="space-y-3 md:hidden">
+          {cultivos.map((cultivo) => (
+            <div key={cultivo.id} className="rounded-lg border border-gray-200 p-4">
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-medium text-gray-900">{cultivo.nombre}</p>
+                <span
+                  className={`px-2 py-1 rounded-full text-xs font-medium ${
+                    cultivo.estado === "activo"
+                      ? "bg-green-100 text-green-800"
+                      : cultivo.estado === "en_desarrollo"
+                      ? "bg-blue-100 text-blue-800"
+                      : "bg-orange-100 text-orange-800"
+                  }`}
+                >
+                  {cultivo.estado.replace("_", " ")}
+                </span>
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-2 text-sm text-gray-700">
+                <p>Zona: {cultivo.zona}</p>
+                <p>{cultivo.hectareas} ha</p>
+                <p className="col-span-2">
+                  Siembra: {format(new Date(cultivo.fechaSiembra), "dd/MM/yyyy")}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="border-b">
